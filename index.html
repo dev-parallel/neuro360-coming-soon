@@ -6,28 +6,227 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Neuro+360 Institute</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css">
   <link rel="stylesheet" href="https://use.typekit.net/him0qxc.css">
+  <link rel="stylesheet" href="src/css/styles.css">
   <style type="text/tailwindcss">
     @theme {
-      --color-bcolor-1: #262B5C;
-      --color-bcolor-2: #EB0A8C;
-      --color-bcolor-3: #2EBDDB;
-      --color-bcolor-4: #AD539C;
-      --color-bcolor-5: #5F8AC7;
-      --color-bcolor-6: #0A357C;
-      --color-bcolor-dark: #111921;
-      --color-bcolor-light: #F7F2F6;
+      --color-Neuro-DarkBlue: #262B5C;
+      --color-Neuro-Pink: #EB0A8C;
+      --color-Neuro-LightBlue: #2EBDDB;
+      --color-Neuro-Purple: #AD539C;
+      --color-Neuro-PaleBlue: #5F8AC7;
+      --color-Neuro-Blue: #0A357C;
+      --color-neuro-black: #111921;
+      --color-neuro-white: #F7F2F6;
       --font-sans: gotham, sans-serif;
       --font-serif: "sherborne-variable", sans-serif;
     }
-    
-
     </style>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" defer></script>
+  <script src="src/js/main.js" defer></script>
 
 </head>
 
-<body class="gradient-bg">
-  <h1 class="text-4xl font-bold text-center mt-10">Welcome to Neuro+360 Institute</h1>
+<body class="bg-neuro-white text-neuro-black antialiased">
+  <a href="#main" class="skip-link t-cta">Skip to main content</a>
+
+  <!-- Nav -->
+  <header class="relative z-20 bg-neuro-white">
+    <div
+      class="site-container flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4 md:h-[116px] md:flex-nowrap md:py-0">
+      <a href="#" class="-ml-[9px] block shrink-0 md:-ml-[12px] lg:-ml-[15px]">
+        <img src="images/logo.svg" width="127" height="35" alt="Neuro+ 360, The Warm Springs Institute: home"
+          class="h-auto w-[200px] md:w-[260px] lg:w-[325px]">
+      </a>
+      <nav aria-label="Primary" class="lg:mt-[10.2px]">
+        <ul class="flex items-center gap-6 lg:gap-0">
+          <li><a href="#about" class="t-label block leading-[36px] hover:underline underline-offset-4">About</a></li>
+          <li class="lg:w-[159.7px] lg:text-right"><a href="#services"
+              class="t-label block leading-[36px] hover:underline underline-offset-4">Services</a></li>
+          <li class="lg:w-[131.4px] lg:text-right"><a href="#careers"
+              class="t-label block leading-[36px] hover:underline underline-offset-4">Careers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero/About + Services: Services slides over the hero as a card -->
+    <div id="about" class="relative" data-hero-stack>
+      <section class="hero overflow-clip bg-neuro-white" aria-labelledby="hero-title" data-hero>
+        <div class="site-container relative z-10 pt-12 lg:grid lg:grid-cols-2 lg:pt-[90.2px]" data-hero-intro>
+          <h1 id="hero-title" class="t-display">
+            <span class="font-normal">A new era<br> of possibility</span><br>
+            <span class="font-black">for people affected<br> by neurotrauma<br> and limb loss.</span>
+          </h1>
+          <div class="mt-6 lg:mt-[3px]">
+            <p class="t-body max-w-[600px]">Opening in fall 2027, The Warm Springs Neuro+ 360 Institute will bring
+              state of the art advanced post-acute rehabilitation care, science, technology, and compassionate community
+              support to San Antonio.</p>
+            <a href="#careers" class="t-cta mt-[18px] uppercase hover:underline underline-offset-4 lg:ml-[60%]">Explore
+              careers <i class="ri-arrow-right-s-line"></i></a>
+          </div>
+        </div>
+
+        <div class="site-container relative">
+          <!-- Decorative gradient: spins and grows past the window edges on scroll (main.js).
+               sizes = grown width: 120% (desktop) or 200% of the viewport, × 1.18 image margin. -->
+          <div class="relative mx-auto mt-10 aspect-[363/368] w-[84.23%] lg:-mt-[31.5px]" data-circle
+            aria-hidden="true">
+            <img src="images/circle-gradient.webp"
+              srcset="images/circle-gradient-1024.webp 1024w, images/circle-gradient.webp 2048w"
+              sizes="(min-width: 1024px) 142vw, 236vw" width="2048" height="2048" alt="" fetchpriority="high"
+              class="absolute top-[-8.7%] left-[-8.95%] h-auto w-[117.91%] max-w-none">
+          </div>
+        </div>
+
+        <div class="site-container relative z-10 pb-16 lg:pb-[133px]">
+          <div class="relative mt-12 lg:mt-[57.2px]">
+            <p class="t-body mx-auto max-w-[646.6px]" data-mission>Our mission is to break down barriers and unite
+              advanced post-acute rehabilitation care, science, technology, and compassionate community support to
+              maximize outcomes, possibilities and hope for people with neurotrauma and limb loss.</p>
+            <!-- WCAG 2.2.2: the endless spin needs a pause control. Shown by main.js only while it runs. -->
+            <button type="button"
+              class="mt-4 ml-auto flex size-11 items-center justify-center rounded-full text-[28px] lg:absolute lg:top-1/2 lg:right-0 lg:mt-0 lg:-translate-y-1/2"
+              data-motion-toggle hidden>
+              <i class="ri-pause-circle-line" aria-hidden="true" data-motion-icon></i>
+              <span class="sr-only" data-motion-label>Pause background animation</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services" class="relative z-10 bg-neuro-black text-neuro-white" aria-labelledby="services-title">
+        <div class="site-container py-20 lg:pt-[147.4px] lg:pb-[123.3px]">
+          <div class="lg:grid lg:grid-cols-[38.52%_31.78%_29.7%]">
+            <!-- Spans two columns so it never wraps early; the paragraphs start 92px lower, below its first line. -->
+            <h2 id="services-title" class="t-h2 lg:col-span-2 lg:col-start-1 lg:row-start-1">Recovery Beyond<br> The
+              Clinic</h2>
+            <div class="mt-8 lg:col-start-2 lg:row-start-1 lg:mt-[92px]">
+              <p class="t-body lg:max-w-[87.8%]">Warm Springs traces its origins to 1937, when the warm mineral waters
+                of Ottine, Texas, were used to support children affected by polio. Neuro+ 360 is the next chapter in
+                that history of hope and healing.</p>
+              <a href="#" class="t-cta mt-6 hover:underline underline-offset-4 lg:mt-[38.2px]">More About Warm
+                Springs <i class="ri-arrow-right-s-line"></i></a>
+            </div>
+            <p class="t-body mt-6 lg:col-start-3 lg:row-start-1 lg:mt-[92px] lg:max-w-[329.7px]">The Neuro+ 360
+              Institute will offer a new model of outpatient care for the region: barrier-free, holistic treatment and
+              support that nurtures body, mind and spirit for patients, caregivers and families. Care will be built
+              around each person’s goals, from the first assessment through rehabilitation, adaptive fitness and a
+              return to community life.</p>
+          </div>
+
+          <div class="mt-12 lg:mt-[80.5px] lg:grid lg:grid-cols-[38.52%_61.48%]">
+            <h3 class="t-body lg:pl-[45.79%]">Our Services</h3>
+            <ul class="t-body mt-3 lg:mt-0 lg:grid lg:grid-flow-col lg:grid-cols-[51.71%_48.29%] lg:grid-rows-3">
+              <li>Physical Therapy</li>
+              <li>Occupational Therapy</li>
+              <li>Speech Therapy</li>
+              <li class="lg:row-span-2">Case Management<br class="hidden lg:inline"> and Social Work</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Image divider -->
+    <div class="divider h-[240px] md:h-auto md:aspect-[559/220]" data-divider>
+      <img src="images/divider-prosthetic.webp"
+        srcset="images/divider-prosthetic-1000.webp 1000w, images/divider-prosthetic.webp 1898w" sizes="100vw"
+        width="1898" height="1377" loading="lazy" decoding="async"
+        alt="A hand holds a prosthetic arm with a robotic hand."
+        class="divider__img top-[-36.4%] left-[-3.36%] h-[196.7%] w-[106.71%]">
+    </div>
+
+    <!-- Open roles -->
+    <section id="careers" class="bg-neuro-black text-neuro-white" aria-labelledby="careers-title">
+      <div class="site-container py-20 lg:pt-[99.9px] lg:pb-[102.5px]">
+        <div class="lg:grid lg:grid-cols-[38.52%_61.48%]">
+          <h2 id="careers-title" class="t-h2 lg:col-span-2 lg:leading-[41.2px]">Open Roles</h2>
+          <p class="t-body mt-4 lg:mt-[5.6px] lg:max-w-[293.7px]">Join us before we open and help shape the Institute
+            from the start.</p>
+          <p class="t-body mt-4 lg:mt-[5.6px] lg:max-w-[682.6px]">We welcome interest from people who value
+            collaboration and learning, and who want to contribute to a mission-driven organization and help build its
+            next chapter. More roles will be added.</p>
+        </div>
+
+        <div class="mt-12 flex flex-col gap-4 lg:mt-24 lg:gap-[25.76px]">
+          <details class="role" data-role>
+            <summary class="role__summary">
+              <span class="role__title t-label">Clinical Director</span>
+              <span class="role__cta t-cta">Explore the opportunity</span>
+              <span class="role__icon" aria-hidden="true">
+                <i class="ri-triangle-fill role__icon-closed"></i>
+                <i class="ri-close-line role__icon-open"></i>
+              </span>
+            </summary>
+            <div class="role__bg bg-linear-to-r from-neuro-white from-[0.962%] to-Neuro-LightBlue to-70%"
+              aria-hidden="true" data-role-bg></div>
+            <div class="role__panel" data-role-panel>
+              <div class="role__body t-body">
+                <p class="font-bold">We are seeking a visionary leader.</p>
+                <p class="mt-[23.18px]">Warm Springs Neuro+ 360 Institute is seeking a Clinical Director who can
+                  translate the Institute’s vision into daily clinical practice, creating the systems, standards and
+                  team culture that support meaningful outcomes. We welcome interest from experienced rehabilitation
+                  leaders who want to contribute to a mission-driven organization and help build its next chapter.</p>
+                <a href="#" class="role__link hover:underline underline-offset-4">Explore the opportunity<span
+                    class="sr-only">: Clinical Director</span> <i class="ri-arrow-right-s-line"></i></a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image divider -->
+    <div class="divider h-[240px] md:h-auto md:aspect-[559/210]" data-divider>
+      <img src="images/divider-building.webp"
+        srcset="images/divider-building-1280.webp 1280w, images/divider-building.webp 2560w" sizes="100vw" width="2560"
+        height="1920" loading="lazy" decoding="async" alt="The Warm Springs Neuro+ 360 Institute building at sunset."
+        class="divider__img top-[-41.87%] left-0 h-[199.37%] w-full">
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-neuro-black text-neuro-white">
+    <div class="site-container">
+      <div
+        class="flex flex-col gap-8 py-12 lg:grid lg:h-[226.7px] lg:grid-cols-[70.3%_29.7%] lg:items-center lg:gap-0 lg:py-0">
+        <div class="flex items-center gap-8 lg:gap-[54.2px]">
+          <img src="images/logo-mark-white.svg" width="31" height="48" alt=""
+            class="h-auto w-[60px] shrink-0 lg:w-[79.8px]">
+          <address class="t-small not-italic lg:mt-[4.8px]">
+            <p>3610 West Ave #3610, San Antonio, TX 78213</p>
+            <p><a href="#" class="hover:underline underline-offset-4">warmspringsfoundation.org</a></p>
+            <p><a href="#" class="hover:underline underline-offset-4">210 - 714 - 1849</a></p>
+          </address>
+        </div>
+        <!-- Glyphs start every 97.9px; sizes and negative margins offset each Remix glyph's inner padding. -->
+        <ul class="flex items-center" aria-label="Social media">
+          <li class="w-[97.9px]"><a href="#" class="-ml-[8.7px] block text-[29.7px] leading-none"
+              aria-label="Facebook"><i class="ri-facebook-fill" aria-hidden="true"></i></a></li>
+          <li class="w-[97.9px]"><a href="#" class="-ml-[2.3px] block text-[27.8px] leading-none"
+              aria-label="Instagram"><i class="ri-instagram-line" aria-hidden="true"></i></a></li>
+          <li class="w-[97.9px]"><a href="#" class="-ml-[3.7px] block text-[29.3px] leading-none"
+              aria-label="LinkedIn"><i class="ri-linkedin-fill" aria-hidden="true"></i></a></li>
+          <li><a href="#" class="-ml-[1.5px] block text-[21.1px] leading-none" aria-label="X"><i
+                class="ri-twitter-x-line" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+
+      <div
+        class="t-legal flex flex-col gap-2 border-t border-neuro-white/30 py-6 lg:h-[82.4px] lg:flex-row lg:items-center lg:justify-between lg:py-0">
+        <p>© 2026 Warm Springs Neuro+ 360 Institute</p>
+        <p><a href="#" class="hover:underline underline-offset-4">Privacy Policy</a> | <a href="#"
+            class="hover:underline underline-offset-4">Terms and Conditions</a></p>
+      </div>
+    </div>
+  </footer>
 </body>
 
 </html>
