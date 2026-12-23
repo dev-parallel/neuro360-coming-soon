@@ -113,10 +113,47 @@
 
   /* 6px Bold: standalone links */
   .t-cta {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     font-size: 15.46px;
     font-weight: 700;
     line-height: 24px;
+    color: transparent;
+    background-clip: text;
+    transition: background 0.3s ease-out;
+
+    i {
+      font-size: 12px;
+      &:before {
+        transform: rotate(90deg);
+        display: inline-block;
+      }
+    }
+
+    &.dark-btn {
+      background-image: linear-gradient(90deg, #262b5c, #262b5c);
+      &:hover {
+        background-image: linear-gradient(90deg, #eb0a8c, #262b5c);
+      }
+      i {
+        color: #262b5c;
+      }
+    }
+    &.light-btn {
+      background-image: linear-gradient(90deg, #f7f2f6, #f7f2f6);
+      &:hover {
+        background-image: linear-gradient(90deg, #eb0a8c, #ad539c);
+
+        i {
+          color: #ad539c;
+        }
+      }
+
+      i {
+        color: var(--color-neuro-white);
+      }
+    }
   }
 
   /* 5px, 5% tracking: footer contact */
@@ -159,10 +196,10 @@
   /* ---------- Hero ---------- */
 
   /*
-   * The hero is taller than the viewport. Once its bottom edge reaches the
-   * bottom of the screen it stays put, and the Services section slides over it
-   * like a card. main.js sets --hero-h and adds .is-sticky, so without
-   * JavaScript the hero simply scrolls.
+   * The hero is taller than the viewport. Once the mission statement reaches the
+   * middle of the screen it stays put, and the Services section slides over it
+   * like a card. main.js sets --mission-center (the mission's center within the
+   * hero) and adds .is-sticky, so without JavaScript the hero simply scrolls.
    * Position lives here, not in Tailwind classes: a `relative` utility would
    * override the sticky rule.
    */
@@ -188,6 +225,15 @@
     }
   }
 
+  /*
+   * main.js fades the intro out as the circle grows. Keyboard focus inside it
+   * brings it back at once, so a focused link is never invisible.
+   * !important beats GSAP's inline opacity.
+   */
+  .hero-intro:has(:focus-visible) {
+    opacity: 1 !important;
+  }
+
   .gradient-hero {
     opacity: 0;
     transform: translateY(60px);
@@ -197,7 +243,9 @@
 
   .hero.is-sticky {
     position: sticky;
-    top: min(0px, 100svh - var(--hero-h, 100svh));
+    top: min(0px, 50svh - var(--mission-center, 50svh));
+    /* Room below the mission, so the stopped hero still reaches the bottom of the screen. */
+    min-height: calc(var(--mission-center, 0px) + 50svh);
   }
 
   /*

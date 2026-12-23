@@ -41,3 +41,11 @@ Findings from this project that might be worth promoting. The user decides.
    `opacity: 0`) for the delay. Reveal utilities should switch transitions off in print.
    Proposed level: Albaiñiles (`motion`). Evidence: the `@media print` rule after
    `.fade-up` in `src/css/styles.css`.
+
+8. **Two GSAP ScrollTriggers with the same `scrub` smoothing don't stay in step.** Each
+   one eases its own progress toward its target, so on a fast scroll a short one jumps
+   to its end while a long one is still part-way. In this case the text fade (37px of
+   scroll) lagged the circle (747px) and stayed up to 38% visible over the gradient. To
+   lock two scroll effects together, drive both from one timeline (here the circle
+   timeline's `onUpdate` sets the text opacity). Proposed level: Albaiñiles (`motion`,
+   GSAP reference). Evidence: `initHeroCircle` in `src/js/main.js`.
