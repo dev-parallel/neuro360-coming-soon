@@ -256,7 +256,7 @@
    */
   @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
     .hero.is-sticky + section {
-      margin-top: 60svh;
+      margin-top: 30svh;
     }
   }
 
