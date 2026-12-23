@@ -36,7 +36,7 @@
   <a href="#main" class="skip-link t-cta">Skip to main content</a>
 
   <!-- Nav -->
-  <header class="relative z-20 bg-neuro-white">
+  <header class="main-nav relative z-20 bg-neuro-white">
     <div
       class="site-container flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4 md:h-[116px] md:flex-nowrap md:py-0">
       <a href="#" class="-ml-[9px] block shrink-0 md:-ml-[12px] lg:-ml-[15px]">
@@ -57,9 +57,10 @@
 
   <main id="main">
     <!-- Hero/About + Services: Services slides over the hero as a card -->
-    <div id="about" class="relative" data-hero-stack>
+    <div class="relative" data-hero-stack>
       <section class="hero overflow-clip bg-neuro-white" aria-labelledby="hero-title" data-hero>
-        <div class="site-container relative z-10 pt-12 lg:grid lg:grid-cols-2 lg:pt-[90.2px]" data-hero-intro>
+        <div class="site-container hero-intro relative z-10 pt-12 lg:grid lg:grid-cols-2 lg:pt-[90.2px]"
+          data-hero-intro>
           <h1 id="hero-title" class="t-display">
             <span class="font-normal">A new era<br> of possibility</span><br>
             <span class="font-black">for people affected<br> by neurotrauma<br> and limb loss.</span>
@@ -68,12 +69,12 @@
             <p class="t-body max-w-[600px]">Opening in fall 2027, The Warm Springs Neuro+ 360 Institute will bring
               state of the art advanced post-acute rehabilitation care, science, technology, and compassionate community
               support to San Antonio.</p>
-            <a href="#careers" class="t-cta mt-[18px] uppercase hover:underline underline-offset-4 lg:ml-[60%]">Explore
+            <a href="#careers" class="t-cta mt-[18px] uppercase hover:text-Neuro-Pink lg:ml-[60%]">Explore
               careers <i class="ri-arrow-right-s-line"></i></a>
           </div>
         </div>
 
-        <div class="site-container relative">
+        <div class="site-container relative gradient-hero">
           <!-- Decorative gradient: spins and grows past the window edges on scroll (main.js).
                sizes = grown width: 120% (desktop) or 200% of the viewport, × 1.18 image margin. -->
           <div class="relative mx-auto mt-10 aspect-[363/368] w-[84.23%] lg:-mt-[31.5px]" data-circle
@@ -85,7 +86,7 @@
           </div>
         </div>
 
-        <div class="site-container relative z-10 pb-16 lg:pb-[133px]">
+        <div id="about" class="site-container relative z-10 pb-16 lg:pb-[133px]">
           <div class="relative mt-12 lg:mt-[57.2px]">
             <p class="t-body mx-auto max-w-[646.6px]" data-mission>Our mission is to break down barriers and unite
               advanced post-acute rehabilitation care, science, technology, and compassionate community support to
@@ -106,16 +107,17 @@
         <div class="site-container py-20 lg:pt-[147.4px] lg:pb-[123.3px]">
           <div class="lg:grid lg:grid-cols-[38.52%_31.78%_29.7%]">
             <!-- Spans two columns so it never wraps early; the paragraphs start 92px lower, below its first line. -->
-            <h2 id="services-title" class="t-h2 lg:col-span-2 lg:col-start-1 lg:row-start-1">Recovery Beyond<br> The
+            <h2 id="services-title" class="fade-up t-h2 lg:col-span-2 lg:col-start-1 lg:row-start-1">Recovery Beyond<br>
+              The
               Clinic</h2>
-            <div class="mt-8 lg:col-start-2 lg:row-start-1 lg:mt-[92px]">
+            <div class="fade-up mt-8 lg:col-start-2 lg:row-start-1 lg:mt-[92px]">
               <p class="t-body lg:max-w-[87.8%]">Warm Springs traces its origins to 1937, when the warm mineral waters
                 of Ottine, Texas, were used to support children affected by polio. Neuro+ 360 is the next chapter in
                 that history of hope and healing.</p>
               <a href="#" class="t-cta mt-6 hover:underline underline-offset-4 lg:mt-[38.2px]">More About Warm
                 Springs <i class="ri-arrow-right-s-line"></i></a>
             </div>
-            <p class="t-body mt-6 lg:col-start-3 lg:row-start-1 lg:mt-[92px] lg:max-w-[329.7px]">The Neuro+ 360
+            <p class="fade-up t-body mt-6 lg:col-start-3 lg:row-start-1 lg:mt-[92px] lg:max-w-[329.7px]">The Neuro+ 360
               Institute will offer a new model of outpatient care for the region: barrier-free, holistic treatment and
               support that nurtures body, mind and spirit for patients, caregivers and families. Care will be built
               around each person’s goals, from the first assessment through rehabilitation, adaptive fitness and a
@@ -123,8 +125,9 @@
           </div>
 
           <div class="mt-12 lg:mt-[80.5px] lg:grid lg:grid-cols-[38.52%_61.48%]">
-            <h3 class="t-body lg:pl-[45.79%]">Our Services</h3>
-            <ul class="t-body mt-3 lg:mt-0 lg:grid lg:grid-flow-col lg:grid-cols-[51.71%_48.29%] lg:grid-rows-3">
+            <h3 class="fade-up t-body lg:pl-[45.79%]">Our Services</h3>
+            <ul
+              class="fade-up t-body mt-3 lg:mt-0 lg:grid lg:grid-flow-col lg:grid-cols-[51.71%_48.29%] lg:grid-rows-3">
               <li>Physical Therapy</li>
               <li>Occupational Therapy</li>
               <li>Speech Therapy</li>
@@ -148,15 +151,17 @@
     <section id="careers" class="bg-neuro-black text-neuro-white" aria-labelledby="careers-title">
       <div class="site-container py-20 lg:pt-[99.9px] lg:pb-[102.5px]">
         <div class="lg:grid lg:grid-cols-[38.52%_61.48%]">
-          <h2 id="careers-title" class="t-h2 lg:col-span-2 lg:leading-[41.2px]">Open Roles</h2>
-          <p class="t-body mt-4 lg:mt-[5.6px] lg:max-w-[293.7px]">Join us before we open and help shape the Institute
-            from the start.</p>
-          <p class="t-body mt-4 lg:mt-[5.6px] lg:max-w-[682.6px]">We welcome interest from people who value
-            collaboration and learning, and who want to contribute to a mission-driven organization and help build its
-            next chapter. More roles will be added.</p>
+          <h2 id="careers-title" class="fade-up t-h2 lg:leading-[41.2px]">Open Roles</h2>
+          <div class="fade-up">
+            <p class="t-body">We welcome interest from people who value
+              collaboration and learning, and who want to contribute to a mission-driven organization and help build its
+              next chapter. More roles will be added.</p>
+            <p class="t-body mt-2">Join us before we open and help shape the Institute
+              from the start.</p>
+          </div>
         </div>
 
-        <div class="mt-12 flex flex-col gap-4 lg:mt-24 lg:gap-[25.76px]">
+        <div class="fade-up mt-12 flex flex-col gap-4 lg:mt-24 lg:gap-[25.76px]">
           <details class="role" data-role>
             <summary class="role__summary">
               <span class="role__title t-label">Clinical Director</span>

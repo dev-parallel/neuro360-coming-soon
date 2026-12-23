@@ -28,3 +28,16 @@ Findings from this project that might be worth promoting. The user decides.
 5. **Check the Adobe Fonts kit against the weights the design uses.** This kit has Gotham
    400/500/700 only; the design uses Gotham Black (900), which falls back to 700. Proposed
    level: Albaiñiles (`frontend-components` source audit).
+
+6. **Scroll reveals with an IntersectionObserver `rootMargin` that shrinks the bottom
+   (for example `-10%`) never fire for elements in the last strip of the page,** and the
+   reveal offset (`translate`) can push them past the document end. Add a page-bottom
+   check: once scrolled to the bottom, reveal whatever is on screen. A `threshold` near 1
+   is not a reliable fallback (an element 0.3px off screen stays at ratio 0.98). Proposed
+   level: Albaiñiles (`motion`, reveal pattern). Evidence: `initFadeUp` in `src/js/main.js`.
+
+7. **Tailwind `delay-*` on an element whose styles change between media (screen → print)
+   starts a 0s-duration transition with that delay,** holding the old value (for example
+   `opacity: 0`) for the delay. Reveal utilities should switch transitions off in print.
+   Proposed level: Albaiñiles (`motion`). Evidence: the `@media print` rule after
+   `.fade-up` in `src/css/styles.css`.

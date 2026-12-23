@@ -4,7 +4,8 @@
  * Depends on GSAP + ScrollTrigger, loaded from the CDN before this file.
  * If they fail to load, or the visitor prefers reduced motion, the page
  * stays static and fully usable: content is never hidden by CSS, and the
- * accordions fall back to the native <details> toggle.
+ * accordions fall back to the native <details> toggle. (The .fade-up reveal
+ * doesn't need GSAP; this file hides those elements only once it watches them.)
  */
 (function () {
   'use strict';
@@ -46,6 +47,63 @@
       window.addEventListener('resize', setHeight);
     }
     hero.classList.add('is-sticky');
+  }
+
+  /* ---------- Fade up on scroll: any element with class="fade-up" ---------- */
+
+  // Runs without GSAP. styles.css only hides .is-waiting elements when motion is
+  // allowed, so with reduced motion the class is added but nothing is hidden.
+  function initFadeUp() {
+    const items = document.querySelectorAll('.fade-up');
+    if (!items.length || !('IntersectionObserver' in window)) return;
+
+    // `observer` is declared below; reveal() only runs once it exists.
+    const reveal = (el) => {
+      el.classList.remove('is-waiting');
+      observer.unobserve(el);
+    };
+
+    // Elements that come into view together start 0.1s apart, up to 0.5s.
+    const revealAll = (elements) => elements.forEach((el, index) => {
+      el.style.setProperty('--fade-up-stagger', `${Math.min(index * 0.1, 0.5)}s`);
+      reveal(el);
+    });
+
+    // Reveal once the element's top is 10% of the screen above the bottom edge.
+    const observer = new IntersectionObserver((entries) => {
+      revealAll(entries
+        .filter((entry) => entry.isIntersecting && entry.target.classList.contains('is-waiting'))
+        .map((entry) => entry.target));
+    }, { rootMargin: '0px 0px -10% 0px' });
+
+    items.forEach((el) => {
+      el.classList.add('is-waiting');
+      observer.observe(el);
+    });
+
+    // Elements in the last strip of the page never get 10% up the screen, so
+    // once the page is scrolled to the bottom, reveal whatever is on screen.
+    // Also checked on load, in case the page is too short to scroll.
+    const revealAtBottom = () => {
+      const page = document.documentElement;
+      if (window.scrollY + window.innerHeight < page.scrollHeight - 2) return;
+      revealAll([...document.querySelectorAll('.fade-up.is-waiting')].filter((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.top < window.innerHeight && rect.bottom > 0;
+      }));
+    };
+    window.addEventListener('scroll', revealAtBottom, { passive: true });
+    window.addEventListener('load', revealAtBottom);
+
+    // Keyboard focus reveals the element (and any hidden ancestor) right away,
+    // so a focused link is never invisible.
+    document.addEventListener('focusin', (event) => {
+      let el = event.target.closest('.fade-up.is-waiting');
+      while (el) {
+        reveal(el);
+        el = el.parentElement && el.parentElement.closest('.fade-up.is-waiting');
+      }
+    });
   }
 
   /* ---------- Hero circle: spin, grow past the viewport edges, parallax ---------- */
@@ -290,6 +348,7 @@
   /* ---------- Init ---------- */
 
   initHeroStack();
+  initFadeUp();
 
   if (!hasGsap) return;
 
